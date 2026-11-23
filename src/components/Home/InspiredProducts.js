@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { getImageUrl } from "../../utils/imageHelper";
 
 
 const InspiredProducts = ({ products }) => {
@@ -20,7 +21,8 @@ const InspiredProducts = ({ products }) => {
                 <div className="product-img">
                   <img
                     className="img-fluid w-100"
-                    src={product.imageUrl}
+
+                     src={getImageUrl(product.imageUrl)}
                     alt={product.name}
                   />
 

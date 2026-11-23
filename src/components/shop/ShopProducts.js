@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getProducts } from "../../services/productService";
+import { getImageUrl } from "../../utils/imageHelper";
 
 const ShopProducts = () => {
   const [products, setProducts] = useState([]);
@@ -40,7 +41,7 @@ const ShopProducts = () => {
               <div className="product-img">
                 <img
                   className="img-fluid w-100"
-                  src={product.imageUrl}
+                  src={getImageUrl(product.imageUrl)}
                   alt={product.name}
                 />
 

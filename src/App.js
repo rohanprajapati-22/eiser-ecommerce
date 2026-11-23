@@ -19,7 +19,11 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminDashboard from "./pages/AdminDashboard";
-
+import AdminRoute from "./components/AdminRoute";
+import AdminLayout from "./components/admin/AdminLayout";
+import AdminProducts from "./pages/admin/AdminProducts";
+import AdminCategories from "./pages/admin/AdminCategories";
+import AdminOrders from "./pages/admin/AdminOrders";
 function App() {
   return (
     <CartProvider>
@@ -61,7 +65,16 @@ function App() {
           />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/admin-dashboard" element={<AdminDashboard />} />
+          <Route element={<AdminRoute />}>
+            <Route element={<AdminLayout />}>
+              <Route path="/admin-dashboard" element={<AdminDashboard />} />
+
+              <Route path="/admin-products" element={<AdminProducts />} />
+                        <Route path="/admin-categories" element={<AdminCategories />} />
+          <Route path="/admin-orders" element={<AdminOrders />} />
+
+            </Route>
+          </Route>
         </Routes>
 
         <Footer />
