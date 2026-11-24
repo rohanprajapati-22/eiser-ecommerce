@@ -1,5 +1,6 @@
 
 import React from "react";
+import { getImageUrl } from "../../utils/imageHelper";
 
 const ProductGallery = ({ product }) => {
     return (
@@ -7,7 +8,7 @@ const ProductGallery = ({ product }) => {
             <div className="s_product_img">
                 <img
                     className="d-block w-100"
-                    src={product.imageUrl}
+                     src={getImageUrl(product.imageUrl)}
                     alt={product.name}
                 />
             </div>
