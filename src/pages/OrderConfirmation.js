@@ -1,10 +1,103 @@
-import React from "react";
-import { Link, Navigate, useLocation } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import {
+  Link,
+  Navigate,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
+import { getOrderById } from "../services/orderService";
+import { getImageUrl } from "../utils/imageHelper";
 
 const OrderConfirmation = () => {
   const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const orderIdFromQuery = searchParams.get("orderId");
+  const stateData = location.state || {};
 
-  const { order, customer, items } = location.state || {};
+  const [order, setOrder] = useState(stateData.order);
+  const [customer, setCustomer] = useState(stateData.customer);
+  const [items, setItems] = useState(stateData.items);
+  const [loading, setLoading] = useState(Boolean(orderIdFromQuery));
+  const [error, setError] = useState("");
+
+  // The Stripe redirect is a full page navigation, so router state is gone.
+  // Load the order from the API using the id passed in the query string.
+  useEffect(() => {
+    let active = true;
+
+    if (!orderIdFromQuery || stateData.order) {
+      setLoading(false);
+      return () => {
+        active = false;
+      };
+    }
+
+    const loadOrder = async () => {
+      try {
+        const data = await getOrderById(orderIdFromQuery);
+
+        if (!active) return;
+
+        setOrder({
+          orderId: data.id,
+          orderStatus: data.orderStatus,
+          paymentStatus: data.paymentStatus,
+          totalAmount: data.totalAmount,
+        });
+        setCustomer({
+          customerName: data.customerName,
+          email: data.email,
+          phone: data.phone,
+          address: data.address,
+          city: data.city,
+          postalCode: data.postalCode,
+        });
+        setItems(
+          (data.orderItems || []).map((item) => ({
+            id: item.id,
+            name: item.productName,
+            price: item.price,
+            quantity: item.quantity,
+            imageUrl: item.imageUrl || item.product?.imageUrl || item.product?.image,
+          })),
+        );
+      } catch (err) {
+        if (!active) return;
+        setError("Unable to load order details.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    loadOrder();
+
+    return () => {
+      active = false;
+    };
+  }, [orderIdFromQuery, stateData.order]);
+
+  if (loading) {
+    return (
+      <section className="order_confirmation_area section_gap">
+        <div className="container text-center">
+          <h2>Loading order details...</h2>
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="order_confirmation_area section_gap">
+        <div className="container text-center">
+          <h2>{error}</h2>
+          <Link to="/my-orders" className="main_btn">
+            View My Orders
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   // Redirect if order information is missing
   if (!order || !customer || !items) {
@@ -57,6 +150,12 @@ const OrderConfirmation = () => {
               <p>
                 <strong>Order Status:</strong> {order.orderStatus}
               </p>
+
+              {order.paymentStatus && (
+                <p>
+                  <strong>Payment Status:</strong> {order.paymentStatus}
+                </p>
+              )}
             </div>
 
             <div className="col-lg-6">
@@ -114,7 +213,7 @@ const OrderConfirmation = () => {
                       <td>
                         <div className="confirmation_product">
                           <img
-                            src={image}
+                            src={getImageUrl(item.imageUrl)}
                             alt={item.name}
                             onError={(e) => {
                               e.currentTarget.src =

@@ -13,6 +13,7 @@ import { CartProvider } from "./context/CartContext";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import OrderConfirmation from "./pages/OrderConfirmation";
+import PaymentSuccess from "./pages/PaymentSuccess";
 import MyOrders from "./pages/MyOrders";
 import OrderDetails from "./pages/OrderDetails";
 import Register from "./pages/Register";
@@ -24,6 +25,8 @@ import AdminLayout from "./components/admin/AdminLayout";
 import AdminProducts from "./pages/admin/AdminProducts";
 import AdminCategories from "./pages/admin/AdminCategories";
 import AdminOrders from "./pages/admin/AdminOrders";
+import AdminBlogs from "./pages/admin/AdminBlogs";
+
 function App() {
   return (
     <CartProvider>
@@ -45,6 +48,7 @@ function App() {
               </ProtectedRoute>
             }
           />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/order-confirmation" element={<OrderConfirmation />} />
           {/* <Route path="/my-orders" element={<MyOrders />} /> */}
           <Route
@@ -72,6 +76,7 @@ function App() {
               <Route path="/admin-products" element={<AdminProducts />} />
                         <Route path="/admin-categories" element={<AdminCategories />} />
           <Route path="/admin-orders" element={<AdminOrders />} />
+          <Route path="/admin-dashboard/blogs" element={<AdminBlogs />} />
 
             </Route>
           </Route>

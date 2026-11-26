@@ -31,7 +31,7 @@ const AdminDashboard = () => {
     const cards = [
         { title: "Total Products", value: summary.totalProducts },
         { title: "Total Categories", value: summary.totalCategories },
-        { title: "Total Customers", value: summary.totalCustomers },
+        // { title: "Total Customers", value: summary.totalCustomers },
         { title: "Total Orders", value: summary.totalOrders }
     ];
 

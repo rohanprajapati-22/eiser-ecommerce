@@ -2,12 +2,11 @@ import React, { useState } from "react";
 import { useCart } from "../../context/CartContext";
 import { createOrder } from "../../services/orderService";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { createCheckoutSession } from "../../services/paymentService";
 
 const CheckoutForm = ({ children }) => {
-  const { cartItems, clearCart } = useCart();
+  const { cartItems } = useCart();
   const [submitting, setSubmitting] = useState(false);
-  const navigate = useNavigate();
 
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
@@ -45,25 +44,21 @@ const CheckoutForm = ({ children }) => {
     try {
       setSubmitting(true);
 
-      const response = await createOrder(orderData);
+    const response = await createOrder(orderData);
 
-      navigate("/order-confirmation", {
-        state: {
-          order: response,
-          customer: orderData,
-          items: cartItems,
-        },
-      });
+    const paymentResponse = await createCheckoutSession(response.orderId);
 
-      clearCart();
-      formElement.reset();
+      if (!paymentResponse.checkoutUrl) {
+        throw new Error("Unable to create Stripe checkout session.");
+      }
+
+      window.location.href = paymentResponse.checkoutUrl;
     } catch (error) {
-      console.error("Order placement error:", error);
-
       toast.error(
         error.response?.data?.message ||
           error.response?.data ||
-          "Unable to place your order. Please try again.",
+          error.message ||
+          "Unable to process your order. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -72,7 +67,7 @@ const CheckoutForm = ({ children }) => {
 
   return (
     <div className="billing_details">
-      <form className="row" onSubmit={handlePlaceOrder}>       
+      <form className="row" onSubmit={handlePlaceOrder}>
         <div className="col-lg-8">
           <h3>Billing Details</h3>
 

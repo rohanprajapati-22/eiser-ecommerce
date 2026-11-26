@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { toast } from "react-toastify";
+import { getImageUrl } from "../../utils/imageHelper";
 
 const CartItems = () => {
     const {
@@ -110,7 +111,7 @@ const CartItems = () => {
                                             <div className="media">
                                                 <div className="d-flex">
                                                     <img
-                                                        src={item.imageUrl}
+                                                        src={getImageUrl(item.imageUrl)}
                                                         alt={item.name}
                                                         style={{
                                                             width: "100px",
