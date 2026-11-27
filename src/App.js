@@ -26,6 +26,7 @@ import AdminProducts from "./pages/admin/AdminProducts";
 import AdminCategories from "./pages/admin/AdminCategories";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminBlogs from "./pages/admin/AdminBlogs";
+import BlogDetails from "./pages/BlogDetails";
 
 function App() {
   return (
@@ -74,12 +75,12 @@ function App() {
               <Route path="/admin-dashboard" element={<AdminDashboard />} />
 
               <Route path="/admin-products" element={<AdminProducts />} />
-                        <Route path="/admin-categories" element={<AdminCategories />} />
-          <Route path="/admin-orders" element={<AdminOrders />} />
-          <Route path="/admin-dashboard/blogs" element={<AdminBlogs />} />
-
+              <Route path="/admin-categories" element={<AdminCategories />} />
+              <Route path="/admin-orders" element={<AdminOrders />} />
+              <Route path="/admin-dashboard/blogs" element={<AdminBlogs />} />
             </Route>
           </Route>
+          <Route path="/blog/:slug" element={<BlogDetails />} />
         </Routes>
 
         <Footer />

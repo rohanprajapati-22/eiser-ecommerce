@@ -1,145 +1,126 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
 
-const blogs = [
-  {
-    id: 1,
-    image: "/img/b1.jpg",
-    date: "15 Nov, 2026",
-    title: "Fashion Trends for This Season",
-    description:
-      "Explore the latest fashion trends and discover new styles for your wardrobe.",
-  },
-  {
-    id: 2,
-    image: "/img/b2.jpg",
-    date: "18 Nov, 2026",
-    title: "How to Choose the Perfect Outfit",
-    description:
-      "Learn some simple tips to choose the perfect outfit for every occasion.",
-  },
-  {
-    id: 3,
-    image: "/img/b3.jpg",
-    date: "20 Nov, 2026",
-    title: "Top Accessories for Your Style",
-    description:
-      "Complete your look with stylish accessories and modern fashion essentials.",
-  },
-];
-
 const LatestBlog = () => {
-  return (
-    <section class="blog-area  section_gap_top">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-12">
-            <div class="main_title">
-              <h2>
-                <span>latest blog</span>
-              </h2>
-              <p>Bring called seed first of third give itself now ment</p>
-            </div>
-          </div>
-        </div>
+    const [blogs, setBlogs] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-        <div class="row">
-          <div class="col-lg-4 col-md-6">
-            <div class="single-blog">
-              <div class="thumb">
-                <img class="img-fluid" src="img/b1.jpg" alt="" />
-              </div>
-              <div class="short_details">
-                <div class="meta-top d-flex">
-                  <a href="#">By Admin</a>
-                  <a href="#">
-                    <i class="ti-comments-smiley"></i>2 Comments
-                  </a>
-                </div>
-                <a class="d-block" href="single-blog.html">
-                  <h4>
-                    Ford clever bed stops your sleeping partner hogging the
-                    whole
-                  </h4>
-                </a>
-                <div class="text-wrap">
-                  <p>
-                    Let one fifth i bring fly to divided face for bearing the
-                    divide unto seed winged divided light Forth.
-                  </p>
-                </div>
-                <a href="#" class="blog_btn">
-                  Learn More <span class="ml-2 ti-arrow-right"></span>
-                </a>
-              </div>
-            </div>
-          </div>
+    const API_URL = process.env.REACT_APP_API_URL;
+    const BASE_URL = API_URL.replace("/api", "");
 
-          <div class="col-lg-4 col-md-6">
-            <div class="single-blog">
-              <div class="thumb">
-                <img class="img-fluid" src="img/b2.jpg" alt="" />
-              </div>
-              <div class="short_details">
-                <div class="meta-top d-flex">
-                  <a href="#">By Admin</a>
-                  <a href="#">
-                    <i class="ti-comments-smiley"></i>2 Comments
-                  </a>
-                </div>
-                <a class="d-block" href="single-blog.html">
-                  <h4>
-                    Ford clever bed stops your sleeping partner hogging the
-                    whole
-                  </h4>
-                </a>
-                <div class="text-wrap">
-                  <p>
-                    Let one fifth i bring fly to divided face for bearing the
-                    divide unto seed winged divided light Forth.
-                  </p>
-                </div>
-                <a href="#" class="blog_btn">
-                  Learn More <span class="ml-2 ti-arrow-right"></span>
-                </a>
-              </div>
-            </div>
-          </div>
+    useEffect(() => {
+        const fetchBlogs = async () => {
+            try {
+                const response = await axios.get(`${API_URL}/Blogs`);
 
-          <div class="col-lg-4 col-md-6">
-            <div class="single-blog">
-              <div class="thumb">
-                <img class="img-fluid" src="img/b3.jpg" alt="" />
-              </div>
-              <div class="short_details">
-                <div class="meta-top d-flex">
-                  <a href="#">By Admin</a>
-                  <a href="#">
-                    <i class="ti-comments-smiley"></i>2 Comments
-                  </a>
+                // Display only the latest 3 published blogs
+                setBlogs(response.data.slice(0, 3));
+            } catch (error) {
+                console.error("Error fetching latest blogs:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchBlogs();
+    }, []);
+
+    return (
+        <section className="blog-area section_gap_top" id="blog">
+            <div className="container">
+                <div className="row justify-content-center">
+                    <div className="col-lg-12">
+                        <div className="main_title">
+                            <h2>
+                                <span>Latest Blog</span>
+                            </h2>
+                            <p>
+                                Discover the latest fashion trends and stories
+                            </p>
+                        </div>
+                    </div>
                 </div>
-                <a class="d-block" href="single-blog.html">
-                  <h4>
-                    Ford clever bed stops your sleeping partner hogging the
-                    whole
-                  </h4>
-                </a>
-                <div class="text-wrap">
-                  <p>
-                    Let one fifth i bring fly to divided face for bearing the
-                    divide unto seed winged divided light Forth.
-                  </p>
+
+                <div className="row">
+                    {loading ? (
+                        <div className="col-12 text-center">
+                            <p>Loading blogs...</p>
+                        </div>
+                    ) : blogs.length === 0 ? (
+                        <div className="col-12 text-center">
+                            <p>No blogs available.</p>
+                        </div>
+                    ) : (
+                        blogs.map((blog) => (
+                            <div
+                                className="col-lg-4 col-md-6"
+                                key={blog.id}
+                            >
+                                <div className="single-blog">
+                                    {/* Blog Image */}
+                                    <div className="thumb">
+                                        {blog.imageUrl && (
+                                            <img
+                                                className="img-fluid"
+                                                src={`${BASE_URL}${blog.imageUrl}`}
+                                                alt={blog.title}
+                                            />
+                                        )}
+                                    </div>
+
+                                    {/* Blog Details */}
+                                    <div className="short_details">
+                                        <div className="meta-top d-flex">
+                                            <span>
+                                                By {blog.author || "Admin"}
+                                            </span>
+
+                                            <span className="ml-3">
+                                                {blog.publishedAt
+                                                    ? new Date(
+                                                          blog.publishedAt
+                                                      ).toLocaleDateString(
+                                                          "en-IN",
+                                                          {
+                                                              day: "2-digit",
+                                                              month: "short",
+                                                              year: "numeric"
+                                                          }
+                                                      )
+                                                    : ""}
+                                            </span>
+                                        </div>
+
+                                        <Link
+                                            className="d-block"
+                                            to={`/blog/${blog.slug}`}
+                                        >
+                                            <h4>{blog.title}</h4>
+                                        </Link>
+
+                                        <div className="text-wrap">
+                                            <p>
+                                                {blog.shortDescription}
+                                            </p>
+                                        </div>
+
+                                        <Link
+                                            to={`/blog/${blog.slug}`}
+                                            className="blog_btn"
+                                        >
+                                            Learn More{" "}
+                                            <span className="ml-2 ti-arrow-right"></span>
+                                        </Link>
+                                    </div>
+                                </div>
+                            </div>
+                        ))
+                    )}
                 </div>
-                <a href="#" class="blog_btn">
-                  Learn More <span class="ml-2 ti-arrow-right"></span>
-                </a>
-              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 };
 
 export default LatestBlog;

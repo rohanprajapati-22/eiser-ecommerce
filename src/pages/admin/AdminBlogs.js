@@ -174,6 +174,76 @@ const AdminBlogs = () => {
     setShowForm(true);
   };
 
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this blog?",
+    );
+
+    if (!confirmDelete) {
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem("token");
+
+      await axios.delete(`${API_URL}/Blogs/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      alert("Blog deleted successfully!");
+
+      await fetchBlogs();
+    } catch (error) {
+      console.error("Error deleting blog:", error);
+
+      alert(
+        error.response?.data?.message ||
+          error.response?.data ||
+          "Failed to delete blog.",
+      );
+    }
+  };
+
+  const handleTogglePublish = async (blog) => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const updatedBlog = {
+        title: blog.title,
+        slug: blog.slug,
+        shortDescription: blog.shortDescription,
+        content: blog.content,
+        imageUrl: blog.imageUrl,
+        author: blog.author,
+        isPublished: !blog.isPublished,
+      };
+
+      await axios.put(`${API_URL}/Blogs/${blog.id}`, updatedBlog, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      alert(
+        blog.isPublished
+          ? "Blog unpublished successfully!"
+          : "Blog published successfully!",
+      );
+
+      await fetchBlogs();
+    } catch (error) {
+      console.error("Error updating blog status:", error);
+
+      alert(
+        error.response?.data?.message ||
+          error.response?.data ||
+          "Failed to update blog status.",
+      );
+    }
+  };
+
   return (
     <div className="container mt-5 mb-5">
       {/* Header */}
@@ -392,15 +462,28 @@ const AdminBlogs = () => {
                     <td>{blog.author}</td>
 
                     <td>
-                      <span
-                        className={`badge ${
-                          blog.isPublished
-                            ? "bg-success"
-                            : "bg-warning text-dark"
-                        }`}
-                      >
-                        {blog.isPublished ? "Published" : "Draft"}
-                      </span>
+                      <div className="d-flex flex-column gap-2">
+                        <span
+                          className={`badge ${
+                            blog.isPublished
+                              ? "bg-success"
+                              : "bg-warning text-dark"
+                          }`}
+                        >
+                          {blog.isPublished ? "Published" : "Draft"}
+                        </span>
+
+                        <button
+                          className={`btn btn-sm ${
+                            blog.isPublished
+                              ? "btn-outline-warning"
+                              : "btn-outline-success"
+                          }`}
+                          onClick={() => handleTogglePublish(blog)}
+                        >
+                          {blog.isPublished ? "Unpublish" : "Publish"}
+                        </button>
+                      </div>
                     </td>
 
                     <td>
@@ -417,7 +500,12 @@ const AdminBlogs = () => {
                         Edit
                       </button>
 
-                      <button className="btn btn-sm btn-danger">Delete</button>
+                      <button
+                        className="btn btn-sm btn-danger ml-2"
+                        onClick={() => handleDelete(blog.id)}
+                      >
+                        Delete
+                      </button>
                     </td>
                   </tr>
                 ))
