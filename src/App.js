@@ -27,6 +27,9 @@ import AdminCategories from "./pages/admin/AdminCategories";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminBlogs from "./pages/admin/AdminBlogs";
 import BlogDetails from "./pages/BlogDetails";
+import AdminContactMessages from "./pages/admin/AdminContactMessages";
+import Contact from "./pages/Contact";
+
 
 function App() {
   return (
@@ -78,9 +81,12 @@ function App() {
               <Route path="/admin-categories" element={<AdminCategories />} />
               <Route path="/admin-orders" element={<AdminOrders />} />
               <Route path="/admin-dashboard/blogs" element={<AdminBlogs />} />
+              <Route path="/admin-dashboard/contact-messages" element={<AdminContactMessages />}
+            />
             </Route>
           </Route>
           <Route path="/blog/:slug" element={<BlogDetails />} />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
 
         <Footer />

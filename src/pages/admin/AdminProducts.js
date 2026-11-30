@@ -48,13 +48,9 @@ const AdminProducts = () => {
 
       // Step 1: Upload image
       if (productData.imageFile) {
-        console.log("Uploading image...");
-
         const uploadResponse = await uploadProductImage(productData.imageFile);
-
         imageUrl = uploadResponse.imageUrl;
 
-        console.log("Image uploaded:", imageUrl);
       }
 
       // Step 2: Prepare product data
@@ -65,21 +61,15 @@ const AdminProducts = () => {
         imageUrl: imageUrl,
       };
 
-      console.log("Product data:", finalProduct);
 
       // Step 3: Save product
       const response = await addProduct(finalProduct);
-
-      console.log("Product saved:", response);
 
       toast.success("Product added successfully!");
 
       setShowForm(false);
       fetchProducts();
     } catch (error) {
-      console.error("Complete error:", error);
-      console.error("Status:", error.response?.status);
-      console.error("API response:", error.response?.data);
 
       toast.error("Failed to add product. Check browser console.");
     }

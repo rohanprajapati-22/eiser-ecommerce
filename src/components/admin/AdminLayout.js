@@ -28,6 +28,9 @@ const AdminLayout = () => {
           <NavLink to="/admin-orders">Orders</NavLink>
 
           <NavLink to="/admin-dashboard/blogs">Blogs</NavLink>
+          <NavLink to="/admin-dashboard/contact-messages">
+            <span>Contact Messages</span>
+          </NavLink>
 
           {/* <NavLink to="/admin-customers">
                         Customers
