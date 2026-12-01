@@ -29,6 +29,7 @@ import AdminBlogs from "./pages/admin/AdminBlogs";
 import BlogDetails from "./pages/BlogDetails";
 import AdminContactMessages from "./pages/admin/AdminContactMessages";
 import Contact from "./pages/Contact";
+import AIChat from "./components/AIChat";
 
 
 function App() {
@@ -87,8 +88,9 @@ function App() {
           </Route>
           <Route path="/blog/:slug" element={<BlogDetails />} />
           <Route path="/contact" element={<Contact />} />
+        
         </Routes>
-
+      <AIChat />
         <Footer />
         <ToastContainer
           position="top-right"

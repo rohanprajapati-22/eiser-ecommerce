@@ -3,10 +3,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { getImageUrl } from "../../utils/imageHelper";
 
-// Featured product on the left side
+
 const featuredProduct = {
   name: "Men’s summer t-shirt",
-  collection: "Collection of 2019",
+  collection: "Collection of 2026",
   price: "$120.70",
   image: "/img/product/new-product/new-product1.png",
 };
@@ -33,7 +33,6 @@ const NewProducts = ({ products }) => {
 
         <div className="row">
 
-          {/* Left Side - Featured Product */}
           <div className="col-lg-6">
             <div className="new_product">
 
@@ -53,16 +52,15 @@ const NewProducts = ({ products }) => {
                 />
               </div>
 
-              <h4>{featuredProduct.price}</h4>
-
+              {/* <h4>{featuredProduct.price}</h4> */}
+{/* 
               <Link to="/cart" className="main_btn">
                 Add to cart
-              </Link>
+              </Link> */}
 
             </div>
           </div>
 
-          {/* Right Side - Four Products */}
           <div className="col-lg-6 mt-5 mt-lg-0">
             <div className="row">
 

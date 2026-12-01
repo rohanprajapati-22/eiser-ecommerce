@@ -473,7 +473,7 @@ const AdminBlogs = () => {
                           {blog.isPublished ? "Published" : "Draft"}
                         </span>
 
-                        <button
+                        {/* <button
                           className={`btn btn-sm ${
                             blog.isPublished
                               ? "btn-outline-warning"
@@ -482,7 +482,7 @@ const AdminBlogs = () => {
                           onClick={() => handleTogglePublish(blog)}
                         >
                           {blog.isPublished ? "Unpublish" : "Publish"}
-                        </button>
+                        </button> */}
                       </div>
                     </td>
 
